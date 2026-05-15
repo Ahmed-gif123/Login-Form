@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Login Form</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            body { 
+                background-color: rgb(147, 148, 150); 
+                font-family: Arial, sans-serif; 
+            }    
+            form {
+                text-align: center;
+                background-color: rgba(255, 255, 255, 0.1); 
+                padding: 30px;
+                border-radius: 20px;
+                max-width: 300px;
+                margin: 100px auto;
+            }
+            .form-group { 
+                margin-bottom: 25px; 
+            }
+            #errorBox { 
+                color: #cc0000; 
+                font-weight: bold; 
+                margin-bottom: 15px; 
+                display: none; 
+            }
+        </style>
+    </head>
+   <body>
+        <h1 style="text-align: center; margin-top: 50px; font-size: 3rem;"> Welcome! </h1>
+        
+        <form id="loginForm">
+            <!-- Error message container managed by JS -->
+            <div id="errorBox">Invalid username or password!</div>
+
+            <div class="form-group">
+                <label for="uname">Username:</label><br>
+                <input type="text" id="uname" name="uname" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label><br>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <input type="submit" value="Submit">
+        </form>
+
+        <script>
+            // Hardcoded credential database
+            const allowedAccounts = {
+                "admin": "#PASSWORDofWEBSITEmadeBYahm",
+                "Sajid Aziz": "246800",
+                "Ahmed Sajid": "1357900"
+            };
+
+            document.getElementById("loginForm").addEventListener("submit", function(event) {
+                // 1. Stop the page from submitting and breaking
+                event.preventDefault(); 
+                
+                // 2. Extract values and remove accidental surrounding whitespace
+                const username = document.getElementById("uname").value.trim();
+                const password = document.getElementById("password").value.trim();
+                const errorBox = document.getElementById("errorBox");
+
+                // 3. Validation matching logic
+                if (allowedAccounts[username] && allowedAccounts[username] === password) {
+                    errorBox.style.display = "none";
+                    
+                    // 4. Clean horizontal routing redirect out to external site
+                    window.location.href = "https://en.wikipedia.org/wiki/HTML"; 
+                } else {
+                    // 5. Show error message instantly on failure
+                    errorBox.style.display = "block";
+                }
+            });
+        </script>
+   </body>
+</html>
